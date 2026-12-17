@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omkar Premier League 2027 - Player Registration</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen pb-12">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-[#0f3d7a] to-blue-800 text-white shadow-lg">
+    <div class="max-w-5xl mx-auto px-4 py-6 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-2 border border-white/20">
+        <span>🏏</span> Official Auction Portal
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Omkar Premier League 2027</h1>
+      <p class="text-sm sm:text-base text-blue-100 mt-1 flex items-center justify-center gap-2 flex-wrap">
+        <span>Player Registration</span>
+        <span class="opacity-60">&bull;</span>
+        <span class="inline-block bg-amber-100 text-amber-800 font-bold px-3 py-0.5 rounded-full text-xs sm:text-sm">
+          Fee: ₹100
+        </span>
+      </p>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 mt-6">
+
+    <!-- Navigation Tabs -->
+    <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6">
+      <button id="btn-tab-register" onclick="switchTab('register')"
+        class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-sm sm:text-base shadow-sm transition-all cursor-pointer bg-[#f97316] text-white">
+        📝 Register
+      </button>
+      <button id="btn-tab-players" onclick="switchTab('players')"
+        class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-sm sm:text-base shadow-sm transition-all cursor-pointer bg-white text-[#0f3d7a] hover:bg-blue-50">
+        👥 Players (<span id="playerCountTab">0</span>)
+      </button>
+      <button id="btn-tab-admin" onclick="switchTab('admin')"
+        class="tab-btn px-5 py-2.5 rounded-xl font-semibold text-sm sm:text-base shadow-sm transition-all cursor-pointer bg-white text-[#0f3d7a] hover:bg-blue-50">
+        🔒 Admin
+      </button>
+    </div>
+
+    <!-- ==================== REGISTER TAB ==================== -->
+    <section id="tab-register" class="bg-white rounded-2xl shadow-md p-5 sm:p-8 border border-slate-200/70">
+      <div class="mb-6 pb-4 border-b border-slate-100">
+        <h2 class="text-xl font-bold text-[#0f3d7a]">Player Registration Form</h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">Fill in all required fields marked with (*) and complete the ₹100 UPI payment.</p>
+      </div>
+
+      <form id="regForm" class="space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Full Name -->
+          <div>
+            <label for="pName" class="block text-sm font-semibold text-slate-700 mb-1.5">Full Name <span class="text-red-500">*</span></label>
+            <input type="text" id="pName" required placeholder="Enter player name"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3d7a] focus:border-transparent transition" />
+          </div>
+
+          <!-- Mobile Number -->
+          <div>
+            <label for="pPhone" class="block text-sm font-semibold text-slate-700 mb-1.5">Mobile Number <span class="text-red-500">*</span></label>
+            <input type="tel" id="pPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3d7a] focus:border-transparent transition" />
+          </div>
+
+          <!-- Village / Area -->
+          <div>
+            <label for="pVillage" class="block text-sm font-semibold text-slate-700 mb-1.5">Village / Area <span class="text-red-500">*</span></label>
+            <input type="text" id="pVillage" required placeholder="e.g. Chirgaon"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3d7a] focus:border-transparent transition" />
+          </div>
+
+          <!-- Playing Role -->
+          <div>
+            <label for="pRole" class="block text-sm font-semibold text-slate-700 mb-1.5">Playing Role <span class="text-red-500">*</span></label>
+            <select id="pRole" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0f3d7a] focus:border-transparent transition">
+              <option value="">-- Select Role --</option>
+              <option value="Batsman">Batsman</option>
+              <option value="Bowler">Bowler</option>
+              <option value="All-Rounder">All-Rounder</option>
+              <option value="Wicket-Keeper">Wicket-Keeper</option>
+            </select>
+          </div>
+
+          <!-- Jersey Size (20 to 46) -->
+          <div>
+            <label for="pJerseySize" class="block text-sm font-semibold text-slate-700 mb-1.5">Jersey Size (20–46) <span class="text-red-500">*</span></label>
+            <select id="pJerseySize" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0f3d7a] focus:border-transparent transition">
+              <option value="">-- Select Size --</option>
+              <option value="20">20</option>
+              <option value="22">22</option>
+              <option value="24">24</option>
+              <option value="26">26</option>
+              <option value="28">28</option>
+              <option value="30">30</option>
+              <option value="32">32</option>
+              <option value="34">34</option>
+              <option value="36">36</option>
+              <option value="38">38</option>
+              <option value="40">40</option>
+              <option value="42">42</option>
+              <option value="44">44</option>
+              <option value="46">46</option>
+            </select>
+          </div>
+
+          <!-- Jersey Number (Optional) -->
+          <div>
+            <label for="pJerseyNo" class="block text-sm font-semibold text-slate-700 mb-1.5">Jersey Number <span class="text-slate-400 font-normal">(Optional)</span></label>
+            <input type="number" id="pJerseyNo" min="0" max="999" placeholder="e.g. 7, 18, 45"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3d7a] focus:border-transparent transition" />
+          </div>
+
+          <!-- Name on Jersey -->
+          <div>
+            <label for="pJerseyName" class="block text-sm font-semibold text-slate-700 mb-1.5">Name on Jersey <span class="text-red-500">*</span></label>
+            <input type="text" id="pJerseyName" required maxlength="18" placeholder="e.g. GANESH"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-[#0f3d7a] focus:border-transparent transition" />
+          </div>
+
+          <!-- Player Photo Upload -->
+          <div class="sm:col-span-2">
+            <label for="pPhoto" class="block text-sm font-semibold text-slate-700 mb-1.5">Player Photo <span class="text-slate-400 font-normal">(Optional, auto-compressed)</span></label>
+            <div class="flex items-center gap-4">
+              <input type="file" id="pPhoto" accept="image/*"
+                class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#0f3d7a] hover:file:bg-blue-100 cursor-pointer border border-slate-300 rounded-xl p-1" />
+              <img id="photoPreview" alt="Preview"
+                class="hidden w-16 h-16 rounded-xl object-cover border-2 border-[#0f3d7a]/30 shrink-0 shadow-sm" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Section -->
+        <div class="bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-5 text-center">
+          <p class="font-bold text-[#0f3d7a] text-base">Registration Fee: ₹100 (UPI Payment)</p>
+          <p class="text-xs text-slate-500 mt-0.5">Scan the QR code below using any UPI app (GPay, PhonePe, Paytm)</p>
+
+          <div id="qrDisplay" class="my-4 flex justify-center">
+            <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs text-slate-500 max-w-xs">
+              UPI QR Code not uploaded yet. Please ask the Admin to upload it from the Admin tab.
+            </div>
+          </div>
+
+          <div class="max-w-sm mx-auto text-left">
+            <label for="pUtr" class="block text-sm font-semibold text-slate-700 mb-1.5">UPI Transaction ID / UTR Number <span class="text-red-500">*</span></label>
+            <input type="text" id="pUtr" required placeholder="Enter 12-digit UTR / Ref No."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#f97316] focus:border-transparent transition" />
+          </div>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-[#f97316] hover:bg-orange-600 active:scale-[0.99] text-white font-bold py-3.5 rounded-xl shadow-md transition-all cursor-pointer text-base">
+          Submit Registration
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== PLAYERS TAB ==================== -->
+    <section id="tab-players" class="hidden bg-white rounded-2xl shadow-md p-5 sm:p-8 border border-slate-200/70">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-100">
+        <div>
+          <h2 class="text-xl font-bold text-[#0f3d7a]">Registered Players</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Click any player card to view their official receipt.</p>
+        </div>
+        <span id="filteredCountBadge" class="self-start sm:self-auto bg-blue-50 text-[#0f3d7a] font-bold text-xs px-3 py-1.5 rounded-full border border-blue-200">
+          0 Players
+        </span>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+        <input type="text" id="searchInput" oninput="renderPlayers()" placeholder="Search name, village, phone..."
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f3d7a]" />
+        <select id="filterRole" onchange="renderPlayers()"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0f3d7a]">
+          <option value="">All Roles</option>
+          <option value="Batsman">Batsman</option>
+          <option value="Bowler">Bowler</option>
+          <option value="All-Rounder">All-Rounder</option>
+          <option value="Wicket-Keeper">Wicket-Keeper</option>
+        </select>
+        <select id="filterSize" onchange="renderPlayers()"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0f3d7a]">
+          <option value="">All Jersey Sizes</option>
+          <option value="20">Size 20</option>
+          <option value="22">Size 22</option>
+          <option value="24">Size 24</option>
+          <option value="26">Size 26</option>
+          <option value="28">Size 28</option>
+          <option value="30">Size 30</option>
+          <option value="32">Size 32</option>
+          <option value="34">Size 34</option>
+          <option value="36">Size 36</option>
+          <option value="38">Size 38</option>
+          <option value="40">Size 40</option>
+          <option value="42">Size 42</option>
+          <option value="44">Size 44</option>
+          <option value="46">Size 46</option>
+        </select>
+      </div>
+
+      <!-- Player Grid -->
+      <div id="playerList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== ADMIN TAB ==================== -->
+    <section id="tab-admin" class="hidden bg-white rounded-2xl shadow-md p-5 sm:p-8 border border-slate-200/70">
+
+      <!-- Admin PIN Lock Screen -->
+      <div id="adminLockScreen" class="max-w-sm mx-auto py-8 text-center">
+        <div class="w-14 h-14 bg-blue-50 text-[#0f3d7a] rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl shadow-inner">
+          🔐
+        </div>
+        <h2 class="text-xl font-bold text-[#0f3d7a]">Admin Panel Locked</h2>
+        <p class="text-xs text-slate-500 mt-1 mb-5">Enter your Admin PIN to manage players and settings.<br>(Default PIN: <strong class="text-slate-700">1234</strong>)</p>
+        <input type="password" id="adminPinInput" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') unlockAdmin()"
+          class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg tracking-widest mb-3 focus:outline-none focus:ring-2 focus:ring-[#0f3d7a]" />
+        <button onclick="unlockAdmin()"
+          class="w-full bg-[#0f3d7a] hover:bg-blue-900 text-white font-bold py-3 rounded-xl shadow transition cursor-pointer">
+          Unlock Admin Panel
+        </button>
+      </div>
+
+      <!-- Admin Dashboard Content -->
+      <div id="adminContent" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h2 class="text-xl font-bold text-[#0f3d7a]">Admin Dashboard</h2>
+            <p class="text-xs text-slate-500">Manage registrations, UPI QR code, Admin PIN, and CSV exports.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="exportCSV()"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-4 py-2 rounded-xl text-sm shadow-sm transition cursor-pointer">
+              ⬇️ Export CSV
+            </button>
+            <button onclick="lockAdmin()"
+              class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-2 rounded-xl text-sm border border-slate-300 transition cursor-pointer">
+              🔒 Lock / Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Settings Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <label for="qrUpload" class="block text-sm font-bold text-[#0f3d7a] mb-2">Upload / Update UPI QR Code</label>
+            <input type="file" id="qrUpload" accept="image/*" onchange="uploadQR(event)"
+              class="w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#0f3d7a] file:text-white hover:file:bg-blue-900 cursor-pointer border border-slate-300 rounded-xl p-1 bg-white" />
+            <p class="text-[11px] text-slate-500 mt-2">Saved automatically in browser storage and shown on the Register tab.</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+            <label for="newPinInput" class="block text-sm font-bold text-[#0f3d7a] mb-2">Change Admin PIN</label>
+            <div class="flex gap-2">
+              <input type="password" id="newPinInput" placeholder="Enter new PIN"
+                class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#0f3d7a]" />
+              <button onclick="updatePin()"
+                class="bg-[#f97316] hover:bg-orange-600 text-white font-semibold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+                Save
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-2">Minimum 4 characters recommended.</p>
+          </div>
+        </div>
+
+        <!-- Manage Players List -->
+        <div>
+          <h3 class="text-base font-bold text-slate-800 mb-3">Manage Registered Players</h3>
+          <div id="adminPlayerList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== RECEIPT MODAL ==================== -->
+  <div id="receiptModal" onclick="if(event.target===this) closeReceipt()"
+    class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="text-center mb-4 pb-3 border-b border-slate-100">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#f97316]">Omkar Premier League 2027</div>
+        <h3 class="text-xl font-extrabold text-[#0f3d7a] mt-0.5">Registration Receipt</h3>
+      </div>
+      <div id="receiptBody" class="space-y-2 text-sm"></div>
+      <button onclick="closeReceipt()"
+        class="w-full mt-5 bg-[#0f3d7a] hover:bg-blue-900 text-white font-bold py-2.5 rounded-xl transition cursor-pointer">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM MESSAGE / CONFIRM MODAL ==================== -->
+  <div id="msgModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xs w-full p-5 shadow-2xl text-center border border-slate-200">
+      <p id="msgText" class="text-sm font-medium text-slate-800 mb-4"></p>
+      <div id="msgButtons" class="flex gap-2 justify-center"></div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'opl2027_players';
+    const SETTINGS_KEY = 'opl2027_settings';
+    const FALLBACK_AVATAR = 'https://placehold.co/120x120/e2e8f0/475569?text=Player';
+
+    let currentPhotoData = '';
+    let adminUnlocked = false;
+
+    // --- Custom UI Dialogs (replaces alert/confirm) ---
+    function showMessage(text) {
+      document.getElementById('msgText').textContent = text;
+      const btns = document.getElementById('msgButtons');
+      btns.innerHTML = `<button onclick="closeMsg()" class="bg-[#0f3d7a] hover:bg-blue-900 text-white font-semibold px-5 py-2 rounded-xl text-sm cursor-pointer">OK</button>`;
+      document.getElementById('msgModal').classList.remove('hidden');
+    }
+
+    function showConfirm(text, onYes) {
+      document.getElementById('msgText').textContent = text;
+      const btns = document.getElementById('msgButtons');
+      btns.innerHTML = `
+        <button id="confirmCancelBtn" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold px-4 py-2 rounded-xl text-sm cursor-pointer">Cancel</button>
+        <button id="confirmYesBtn" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-xl text-sm cursor-pointer">Delete</button>
+      `;
+      document.getElementById('confirmCancelBtn').onclick = closeMsg;
+      document.getElementById('confirmYesBtn').onclick = () => {
+        closeMsg();
+        onYes();
+      };
+      document.getElementById('msgModal').classList.remove('hidden');
+    }
+
+    function closeMsg() {
+      document.getElementById('msgModal').classList.add('hidden');
+    }
+
+    // --- Storage Helpers ---
+    function getSettings() {
+      try {
+        return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || { pin: '1234', qr: '' };
+      } catch {
+        return { pin: '1234', qr: '' };
+      }
+    }
+
+    function saveSettings(s) {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+    }
+
+    function getPlayers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function savePlayers(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      document.getElementById('playerCountTab').textContent = list.length;
+    }
+
+    // --- HTML Escaping for Safety ---
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // --- Tab Navigation ---
+    function switchTab(tab) {
+      ['register', 'players', 'admin'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById('btn-tab-' + t);
+        if (t === tab) {
+          btn.className = 'tab-btn px-5 py-2.5 rounded-xl font-semibold text-sm sm:text-base shadow-sm transition-all cursor-pointer bg-[#f97316] text-white';
+        } else {
+          btn.className = 'tab-btn px-5 py-2.5 rounded-xl font-semibold text-sm sm:text-base shadow-sm transition-all cursor-pointer bg-white text-[#0f3d7a] hover:bg-blue-50';
+        }
+      });
+      if (tab === 'players') renderPlayers();
+      if (tab === 'admin' && adminUnlocked) renderAdminPlayers();
+    }
+
+    // --- Photo Upload & Compression ---
+    document.getElementById('pPhoto').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          const maxDim = 240;
+          const scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          currentPhotoData = canvas.toDataURL('image/jpeg', 0.72);
+          const prev = document.getElementById('photoPreview');
+          prev.src = currentPhotoData;
+          prev.classList.remove('hidden');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // --- Registration Submit ---
+    document.getElementById('regForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      try {
+        const players = getPlayers();
+        const newPlayer = {
+          id: 'OPL' + Date.now().toString().slice(-6),
+          name: document.getElementById('pName').value.trim(),
+          phone: document.getElementById('pPhone').value.trim(),
+          village: document.getElementById('pVillage').value.trim(),
+          role: document.getElementById('pRole').value,
+          jerseySize: document.getElementById('pJerseySize').value,
+          jerseyNo: document.getElementById('pJerseyNo').value.trim() || '-',
+          jerseyName: document.getElementById('pJerseyName').value.trim().toUpperCase(),
+          utr: document.getElementById('pUtr').value.trim(),
+          photo: currentPhotoData,
+          date: new Date().toLocaleDateString('en-IN')
+        };
+
+        players.unshift(newPlayer);
+        savePlayers(players);
+
+        // Reset form and photo preview
+        this.reset();
+        currentPhotoData = '';
+        const prev = document.getElementById('photoPreview');
+        prev.src = '';
+        prev.classList.add('hidden');
+
+        showReceipt(newPlayer);
+      } catch (err) {
+        showMessage('Storage limit reached or error saving player. Try using a smaller photo.');
+      }
+    });
+
+    // --- Render QR Code ---
+    function renderQR() {
+      const { qr } = getSettings();
+      const box = document.getElementById('qrDisplay');
+      if (qr) {
+        box.innerHTML = `<img src="${qr}" alt="UPI QR Code" class="w-48 h-48 object-contain rounded-xl border border-slate-200 bg-white p-2 shadow-sm" />`;
+      } else {
+        box.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-4 text-xs text-slate-500 max-w-xs">UPI QR Code not uploaded yet. Please ask the Admin to upload it from the Admin tab.</div>`;
+      }
+    }
+
+    // --- Render Players Tab ---
+    function renderPlayers() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const role = document.getElementById('filterRole').value;
+      const size = document.getElementById('filterSize').value;
+
+      const list = getPlayers().filter(p => {
+        const matchQ =
+          p.name.toLowerCase().includes(q) ||
+          p.village.toLowerCase().includes(q) ||
+          p.phone.includes(q);
+        const matchR = !role || p.role === role;
+        const matchS = !size || String(p.jerseySize) === size;
+        return matchQ && matchR && matchS;
+      });
+
+      document.getElementById('filteredCountBadge').textContent = `${list.length} Player${list.length === 1 ? '' : 's'}`;
+      const el = document.getElementById('playerList');
+
+      if (!list.length) {
+        el.innerHTML = `<div class="col-span-full text-center py-10 text-slate-500 text-sm bg-slate-50 rounded-xl border border-dashed border-slate-300">No players found matching your filters.</div>`;
+        return;
+      }
+
+      el.innerHTML = list.map(p => `
+        <div onclick="openReceiptById('${escapeHtml(p.id)}')"
+          class="flex items-center gap-3.5 p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-[#0f3d7a] hover:shadow-md transition-all cursor-pointer">
+          <img src="${p.photo || FALLBACK_AVATAR}" onerror="this.src='${FALLBACK_AVATAR}'" alt="${escapeHtml(p.name)}"
+            class="w-16 h-16 rounded-xl object-cover bg-slate-200 shrink-0 border border-slate-200" />
+          <div class="min-w-0 flex-1">
+            <h4 class="font-bold text-slate-900 truncate text-sm sm:text-base">${escapeHtml(p.name)}</h4>
+            <p class="text-xs text-slate-500 truncate">${escapeHtml(p.village)} &bull; ${escapeHtml(p.role)}</p>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <span class="inline-block bg-blue-50 text-[#0f3d7a] text-[11px] font-bold px-2 py-0.5 rounded-md border border-blue-100">
+                #${escapeHtml(p.jerseyNo)} ${escapeHtml(p.jerseyName)}
+              </span>
+              <span class="inline-block bg-orange-50 text-[#c2410c] text-[11px] font-bold px-2 py-0.5 rounded-md border border-orange-200">
+                Size: ${escapeHtml(p.jerseySize)}
+              </span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openReceiptById(id) {
+      const player = getPlayers().find(p => p.id === id);
+      if (player) showReceipt(player);
+    }
+
+    // --- Receipt Modal ---
+    function showReceipt(p) {
+      const rows = [
+        ['Registration ID', p.id],
+        ['Full Name', p.name],
+        ['Mobile Number', p.phone],
+        ['Village / Area', p.village],
+        ['Playing Role', p.role],
+        ['Jersey Size', p.jerseySize],
+        ['Jersey Name', p.jerseyName],
+        ['Jersey Number', p.jerseyNo],
+        ['Fee Paid', `₹100 (UTR: ${p.utr})`],
+        ['Date', p.date]
+      ];
+      document.getElementById('receiptBody').innerHTML = rows.map(([label, val]) => `
+        <div class="flex justify-between items-center py-1.5 border-b border-slate-100 gap-3">
+          <span class="text-slate-500">${escapeHtml(label)}</span>
+          <strong class="text-slate-900 text-right">${escapeHtml(val)}</strong>
+        </div>
+      `).join('');
+      document.getElementById('receiptModal').classList.remove('hidden');
+    }
+
+    function closeReceipt() {
+      document.getElementById('receiptModal').classList.add('hidden');
+    }
+
+    // --- Admin Panel ---
+    function unlockAdmin() {
+      const pin = document.getElementById('adminPinInput').value;
+      if (pin === getSettings().pin) {
+        adminUnlocked = true;
+        document.getElementById('adminLockScreen').classList.add('hidden');
+        document.getElementById('adminContent').classList.remove('hidden');
+        document.getElementById('adminPinInput').value = '';
+        renderAdminPlayers();
+      } else {
+        showMessage('Wrong PIN! Please try again.');
+      }
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      document.getElementById('adminLockScreen').classList.remove('hidden');
+      document.getElementById('adminContent').classList.add('hidden');
+    }
+
+    function updatePin() {
+      const newPin = document.getElementById('newPinInput').value.trim();
+      if (!newPin) {
+        showMessage('Please enter a valid PIN.');
+        return;
+      }
+      const s = getSettings();
+      s.pin = newPin;
+      saveSettings(s);
+      document.getElementById('newPinInput').value = '';
+      showMessage('Admin PIN updated successfully!');
+    }
+
+    function uploadQR(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        try {
+          const s = getSettings();
+          s.qr = ev.target.result;
+          saveSettings(s);
+          renderQR();
+          showMessage('UPI QR Code updated successfully!');
+        } catch {
+          showMessage('Image is too large for browser storage. Please use a smaller QR image.');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderAdminPlayers() {
+      const list = getPlayers();
+      const el = document.getElementById('adminPlayerList');
+      if (!list.length) {
+        el.innerHTML = `<div class="col-span-full text-center py-8 text-slate-500 text-sm bg-slate-50 rounded-xl border border-dashed border-slate-300">No players registered yet.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(p => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70">
+          <div class="min-w-0">
+            <h4 class="font-bold text-slate-900 text-sm truncate">${escapeHtml(p.name)}</h4>
+            <p class="text-xs text-slate-600">${escapeHtml(p.phone)} &bull; ${escapeHtml(p.role)}</p>
+            <p class="text-xs mt-1">
+              <span class="font-bold text-[#c2410c]">Size: ${escapeHtml(p.jerseySize)}</span>
+              <span class="text-slate-400 mx-1">|</span>
+              <span class="text-slate-700">${escapeHtml(p.jerseyName)} #${escapeHtml(p.jerseyNo)}</span>
+            </p>
+            <p class="text-[11px] text-slate-500 mt-0.5">UTR: ${escapeHtml(p.utr)}</p>
+          </div>
+          <button onclick="deletePlayer('${escapeHtml(p.id)}')"
+            class="bg-red-600 hover:bg-red-700 text-white font-semibold px-3 py-1.5 rounded-xl text-xs shrink-0 cursor-pointer transition">
+            Delete
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function deletePlayer(id) {
+      showConfirm('Are you sure you want to delete this player?', () => {
+        const updated = getPlayers().filter(p => p.id !== id);
+        savePlayers(updated);
+        renderAdminPlayers();
+      });
+    }
+
+    function exportCSV() {
+      const list = getPlayers();
+      if (!list.length) {
+        showMessage('No players to export.');
+        return;
+      }
+      const headers = ['ID', 'Name', 'Phone', 'Village', 'Role', 'Jersey Size', 'Jersey No', 'Jersey Name', 'UTR', 'Date'];
+      const rows = list.map(p =>
+        [p.id, p.name, p.phone, p.village, p.role, p.jerseySize, p.jerseyNo, p.jerseyName, p.utr, p.date]
+          .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`)
+          .join(',')
+      );
+      const csv = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'OPL_2027_Players.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // --- Initialize App ---
+    savePlayers(getPlayers());
+    renderQR();
+  </script>
+</body>
+</html>
